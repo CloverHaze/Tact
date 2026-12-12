@@ -1,0 +1,69 @@
+# XcodeGen spec. Regenerate the Xcode project with:  xcodegen generate
+# (scripts/build.sh does this for you). Never edit Tact.xcodeproj by hand.
+name: Tact
+options:
+  bundleIdPrefix: com.tact
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  xcodeVersion: "27.0"
+
+packages:
+  TactCore:
+    path: Packages/TactCore
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.1
+
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+targets:
+  Tact:
+    type: application
+    platform: macOS
+    sources:
+      - path: Tact
+    dependencies:
+      - package: TactCore
+      - package: Sparkle
+        product: Sparkle
+    settings:
+      base:
+        # Retain the original identifier so upgrades keep settings and permissions.
+        PRODUCT_BUNDLE_IDENTIFIER: com.haptiker.Haptiker
+        PRODUCT_NAME: Tact
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: Tact/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: Tact/Resources/Tact.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: YES
+        # Keep all code in the main binary (no Tact.debug.dylib), so the
+        # re-sign step in scripts/build.sh covers everything.
+        ENABLE_DEBUG_DYLIB: NO
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Tact/Resources/TactDebug.entitlements
+
+schemes:
+  Tact:
+    build:
+      targets:
+        Tact: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - package: TactCore/TactCoreTests
+    archive:
+      config: Release

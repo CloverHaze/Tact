@@ -1,0 +1,23 @@
+.DS_Store
+build/
+DerivedData/
+*.xcodeproj/
+Config/Local.xcconfig
+Packages/*/.build/
+Packages/*/.swiftpm/
+xcuserdata/
+
+# Local release credentials and development notes
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision
+*.xcarchive
+*.xcresult
+*.dmg
+*.ipa
+CLAUDE.md
+PROGRESS.md
+design/

@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an improvement to Tact.
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What behavior would help?
+      description: Describe how it would fit alongside normal trackpad use.
+    validations:
+      required: true

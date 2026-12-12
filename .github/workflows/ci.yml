@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test gesture engine
+        run: ./scripts/test.sh
+      - name: Validate project scripts and plists
+        run: |
+          for script in scripts/*.sh; do zsh -n "$script"; done
+          plutil -lint Tact/Resources/Info.plist Tact/Resources/*.entitlements
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Build macOS app
+        run: ./scripts/build.sh

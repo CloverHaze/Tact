@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a problem with Tact.
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the Tact version, macOS version, and built-in or external trackpad. For monitor issues, add the display model and connection type.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual behavior
+      description: Remove personal information from logs and screenshots.
+    validations:
+      required: true

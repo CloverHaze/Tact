@@ -1,0 +1,14 @@
+// Shared build settings. Code signing lives here so every build uses the
+// same identity (macOS permissions are tied to the signature, see CLAUDE.md).
+//
+// Default: ad-hoc signing ("-"), which needs no certificate but means macOS
+// may forget the Accessibility permission after rebuilds.
+// To use a stable identity, create Config/Local.xcconfig (git-ignored), e.g.:
+//   CODE_SIGN_IDENTITY = Apple Development
+//   DEVELOPMENT_TEAM = ABCDE12345
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+OTHER_CODE_SIGN_FLAGS = --timestamp=none
+
+#include? "Local.xcconfig"

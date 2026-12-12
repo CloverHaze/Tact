@@ -1,0 +1,3 @@
+// Copy to Config/Local.xcconfig for optional development signing.
+CODE_SIGN_IDENTITY = Apple Development
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
