@@ -23,3 +23,5 @@ jobs:
         run: brew install xcodegen
       - name: Build macOS app
         run: ./scripts/build.sh
+      - name: Build and verify universal DMG
+        run: ./scripts/build_dmg.sh 1.0.0
