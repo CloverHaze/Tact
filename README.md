@@ -98,18 +98,37 @@ flowchart LR
 
 ---
 
-## Quick Start
+## Download and install
+
+Download the latest **Tact.dmg** from [GitHub Releases](https://github.com/CloverHaze/Tact/releases/latest).
+
+1. Open the downloaded `.dmg` file.
+2. Drag **Tact.app** onto the **Applications** shortcut in the installer window.
+3. Open Tact from Applications. Grant Accessibility access when macOS prompts you, under **System Settings → Privacy & Security → Accessibility**.
+
+This build is unsigned and not notarized. If macOS blocks the first launch, Control-click (or right-click) Tact in Applications and choose **Open**, then confirm **Open**. You can also use **System Settings → Privacy & Security → Open Anyway**. If the downloaded app still will not open, run:
+
+```sh
+xattr -cr /Applications/Tact.app
+```
 
 ### Requirements
 
 - **macOS 14.0+** (Sonoma or later)
-- **Apple Silicon** (primary build and packaging target)
-- **Xcode** and **[Homebrew](https://brew.sh/)**
+- **Apple Silicon or Intel Mac** (the release is a universal `arm64`/`x86_64` build; Apple Silicon is the primary development target, and Intel hardware behavior has not been verified)
 
-### Build & Run from Source
+### Build from source
+
+Install **Xcode** and **[Homebrew](https://brew.sh/)**, then run:
 
 ```sh
 brew install xcodegen
+./scripts/build_dmg.sh
+```
+
+The app and verified installer image are written to `build/releases/Tact.dmg`. To build and launch the development version instead:
+
+```sh
 ./scripts/test.sh
 ./scripts/run.sh
 ```
@@ -122,10 +141,10 @@ brew install xcodegen
 
 ## Compatibility & Known Limitations
 
-- **Apple Silicon target** — Development and CI target Apple Silicon (`arm64`). Intel hardware has not been tested.
+- **Intel hardware** — The release contains both `arm64` and `x86_64` slices. Apple Silicon is the primary development target; Tact has not yet been exercised on Intel hardware.
 - **External monitors (DDC/CI)** — External monitor brightness and supported digital audio outputs use `IOAVService` DDC/CI on Apple Silicon. Command support varies by display and cable; physical external-monitor verification is pending.
 - **Magic Trackpad** — Multi-device touch handling is implemented; physical connect/disconnect behavior on an external Magic Trackpad is pending verification.
-- **Public distribution** — Notarized Apple Silicon DMG and signed Sparkle update feeds are configured in [`scripts/release.sh`](scripts/release.sh) and [`docs/releasing.md`](docs/releasing.md); the first public release is pending.
+- **Public distribution** — GitHub Releases provide an unsigned DMG. Notarized distribution and signed Sparkle update feeds remain a separate, optional process described in [`scripts/release.sh`](scripts/release.sh) and [`docs/releasing.md`](docs/releasing.md).
 
 ---
 
@@ -134,6 +153,7 @@ brew install xcodegen
 ```sh
 ./scripts/test.sh       # Run all 62 TactCore unit tests via swift test
 ./scripts/build.sh      # Regenerate Tact.xcodeproj with XcodeGen and build Debug app
+./scripts/build_dmg.sh # Build the universal Release app and package build/releases/Tact.dmg
 ./scripts/run.sh        # Build Debug, quit running instance, and launch Tact.app
 ./scripts/logs.sh       # Stream live os_log output for Tact
 ```
