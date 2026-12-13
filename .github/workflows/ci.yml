@@ -12,7 +12,7 @@ jobs:
   macos:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Test gesture engine
         run: ./scripts/test.sh
       - name: Validate project scripts and plists
